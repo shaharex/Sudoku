@@ -6,7 +6,22 @@
       "Bash(Get-ChildItem -Path \"src\" -Recurse -Include \"*.tsx\", \"*.ts\", \"*.css\", \"*.json\")",
       "Bash(Select-Object -ExpandProperty FullName)",
       "Bash(Sort-Object)",
-      "Bash(curl -s http://localhost:3000)"
+      "Bash(curl -s http://localhost:3000)",
+      "PowerShell(claude mcp *)",
+      "mcp__stitch__list_projects",
+      "mcp__stitch__list_screens",
+      "mcp__stitch__get_screen",
+      "Bash(Get-ChildItem -Path \"c:\\\\Users\\\\User\\\\web\\\\sudoku\" -Recurse -Directory)",
+      "Bash(Get-ChildItem -Path \"c:\\\\Users\\\\User\\\\web\\\\sudoku\" -Recurse -ErrorAction SilentlyContinue)",
+      "Bash(Select-Object FullName)",
+      "Bash(Get-ChildItem -Path \"c:\\\\Users\\\\User\\\\web\\\\sudoku\" -File)",
+      "Bash(Select-Object -ExpandProperty Name)",
+      "Bash(Test-Path \"c:\\\\Users\\\\User\\\\web\\\\sudoku\\\\middleware.ts\" -PathType Leaf)",
+      "Bash(Test-Path \"c:\\\\Users\\\\User\\\\web\\\\sudoku\\\\middleware.js\" -PathType Leaf)"
     ]
-  }
+  },
+  "enableAllProjectMcpServers": true,
+  "enabledMcpjsonServers": [
+    "supabase"
+  ]
 }

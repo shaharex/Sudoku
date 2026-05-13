@@ -1,12 +1,14 @@
 'use client';
 import React, { useState, useEffect, useRef } from 'react';
 import moment from 'moment';
+import { createClient } from '../lib/supabase';
 import { Header } from './layout/Header';
 import { GameSection } from './layout/GameSection';
 import { StatusSection } from './layout/StatusSection';
 import { Footer } from './layout/Footer';
 import { getUniqueSudoku } from '../solver/UniqueSudoku';
 import { useSudokuContext, SudokuProvider } from '../context/SudokuContext';
+import { useAuth } from '../context/AuthContext';
 
 export const Game = () => (
   <SudokuProvider>
@@ -47,6 +49,8 @@ const GameInner: React.FC<{}> = () => {
         cellSelected, setCellSelected,
         initArray, setInitArray,
         setWon } = useSudokuContext();
+  const { user } = useAuth();
+  const supabase = createClient();
   let [ mistakesMode, setMistakesMode ] = useState<boolean>(false);
   let [ history, setHistory ] = useState<string[][]>([]);
   let [ solvedArray, setSolvedArray ] = useState<string[]>([]);
@@ -112,6 +116,16 @@ const GameInner: React.FC<{}> = () => {
         setCompletionTime(formatTime(elapsed));
         setWon(true);
         solveTimerRef.current = setTimeout(() => setOverlay(true), 1800);
+        if (user) {
+          // eslint-disable-next-line @typescript-eslint/no-explicit-any
+          supabase.from('game_stats').insert({
+            user_id: user.id,
+            difficulty,
+            completion_time_seconds: elapsed,
+          } as any).then(({ error }: { error: { message: string } | null }) => {
+            if (error) console.warn('Failed to save game stat:', error.message);
+          });
+        }
       }
     }
   }

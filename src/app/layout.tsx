@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Libre_Caslon_Text, Hanken_Grotesk } from "next/font/google";
+import { Geist, Geist_Mono, Libre_Caslon_Text, Hanken_Grotesk, Bodoni_Moda } from "next/font/google";
 import { ThemeProvider } from "@/context/ThemeContext";
+import { AuthProvider } from "@/context/AuthContext";
 import "./globals.css";
 import "./game.css";
 
@@ -26,6 +27,13 @@ const hankenGrotesk = Hanken_Grotesk({
   variable: "--font-ui",
 });
 
+const bodoniModa = Bodoni_Moda({
+  weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
+  subsets: ["latin"],
+  variable: "--font-bodoni",
+});
+
 export const metadata: Metadata = {
   title: "Sudoku",
   description: "An editorial sudoku experience",
@@ -40,10 +48,12 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} ${libreCaslon.variable} ${hankenGrotesk.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${libreCaslon.variable} ${hankenGrotesk.variable} ${bodoniModa.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <ThemeProvider>{children}</ThemeProvider>
+        <ThemeProvider>
+          <AuthProvider>{children}</AuthProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

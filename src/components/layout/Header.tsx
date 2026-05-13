@@ -1,6 +1,8 @@
 'use client';
 import React from 'react';
+import Link from 'next/link';
 import { useTheme } from '../../context/ThemeContext';
+import { useAuth } from '../../context/AuthContext';
 
 type HeaderProps = {
   onClick: () => void
@@ -26,8 +28,16 @@ const MoonIcon = () => (
   </svg>
 );
 
+const UserIcon = () => (
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+    <circle cx="12" cy="7" r="4"/>
+  </svg>
+);
+
 export const Header = (props: HeaderProps) => {
   const { theme, toggleTheme } = useTheme();
+  const { user, loading } = useAuth();
 
   return (
     <header className="header">
@@ -42,6 +52,22 @@ export const Header = (props: HeaderProps) => {
         >
           {theme === 'dark' ? <SunIcon /> : <MoonIcon />}
         </button>
+        {!loading && (
+          <Link
+            href={user ? '/profile' : '/login'}
+            className="header__theme-toggle"
+            aria-label={user ? 'View profile' : 'Sign in'}
+            style={{ textDecoration: 'none' }}
+          >
+            {user ? (
+              <span style={{ fontSize: '13px', fontWeight: 600, lineHeight: 1 }}>
+                {(user.email ?? 'U').charAt(0).toUpperCase()}
+              </span>
+            ) : (
+              <UserIcon />
+            )}
+          </Link>
+        )}
         <button className="header__new-game" onClick={props.onClick}>
           New Game
         </button>
