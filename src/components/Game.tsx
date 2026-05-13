@@ -2,10 +2,11 @@
 import React, { useState, useEffect, useRef } from 'react';
 import moment from 'moment';
 import { createClient } from '../lib/supabase';
-import { Header } from './layout/Header';
+import { useNewGame } from '../context/NewGameContext';
 import { GameSection } from './layout/GameSection';
 import { StatusSection } from './layout/StatusSection';
 import { Footer } from './layout/Footer';
+import { type ChatMessage } from './CoachPanel';
 import { getUniqueSudoku } from '../solver/UniqueSudoku';
 import { useSudokuContext, SudokuProvider } from '../context/SudokuContext';
 import { useAuth } from '../context/AuthContext';
@@ -48,15 +49,48 @@ const GameInner: React.FC<{}> = () => {
         fastMode, setFastMode,
         cellSelected, setCellSelected,
         initArray, setInitArray,
-        setWon } = useSudokuContext();
+        won, setWon } = useSudokuContext();
   const { user } = useAuth();
   const supabase = createClient();
+  const { register } = useNewGame();
+  const newGameCallbackRef = useRef<() => void>(() => {});
+  // Keep ref current so the persistent header always calls the latest version
+  newGameCallbackRef.current = _createNewGame;
   let [ mistakesMode, setMistakesMode ] = useState<boolean>(false);
   let [ history, setHistory ] = useState<string[][]>([]);
   let [ solvedArray, setSolvedArray ] = useState<string[]>([]);
   let [ overlay, setOverlay ] = useState<boolean>(false);
   let [ completionTime, setCompletionTime ] = useState<string>('0:00');
   const solveTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  // Coach state
+  const [coachOpen, setCoachOpen] = useState(false);
+  const [coachHint, setCoachHint] = useState<string | null>(null);
+  const [chatMessages, setChatMessages] = useState<ChatMessage[]>([]);
+  const [isSending, setIsSending] = useState(false);
+  const autoFiredRef = useRef<Set<number>>(new Set());
+
+  // Coach helpers
+  function pick<T>(arr: T[]): T { return arr[Math.floor(Math.random() * arr.length)]; }
+  function addCoachMessage(content: string) {
+    setChatMessages(prev => [...prev, { role: 'coach', content }]);
+  }
+
+  const MISTAKE_POOL = [
+    "Bold move. Wrong, but bold.",
+    "That's... one way to do it. It's not, but okay.",
+    "Interesting choice. Chaotic, but interesting.",
+  ];
+  const WIN_POOL = [
+    "Finally. The puzzle was starting to feel lonely.",
+    "And the crowd goes mild.",
+  ];
+  const AUTO_THRESHOLDS = [
+    { mins: 3, tier: 0, pool: ["Still thinking? No rush… well, actually there is a timer.", "The puzzle is starting to wonder if you forgot about it."] },
+    { mins: 5, tier: 1, pool: ["My 3-year-old cousin solved this in 4 minutes. Just saying.", "Bold strategy. Staring at it until it solves itself."] },
+    { mins: 8, tier: 2, pool: ["At this pace you'll finish before breakfast. Tomorrow's breakfast.", "I've seen slower solves. Once. In a museum exhibit."] },
+    { mins: 12, tier: 3, pool: ["I've seen glaciers move faster than this solve.", "The puzzle has aged. It now qualifies for a senior discount."] },
+  ];
 
   /**
    * Creates a new game and initializes the state variables.
@@ -77,6 +111,9 @@ const GameInner: React.FC<{}> = () => {
     setHistory([]);
     setWon(false);
     setOverlay(false);
+    setChatMessages([]);
+    setCoachHint(null);
+    autoFiredRef.current.clear();
   }
 
   /**
@@ -116,6 +153,7 @@ const GameInner: React.FC<{}> = () => {
         setCompletionTime(formatTime(elapsed));
         setWon(true);
         solveTimerRef.current = setTimeout(() => setOverlay(true), 1800);
+        addCoachMessage(pick(WIN_POOL));
         if (user) {
           // eslint-disable-next-line @typescript-eslint/no-explicit-any
           supabase.from('game_stats').insert({
@@ -135,24 +173,17 @@ const GameInner: React.FC<{}> = () => {
    * _fillCell function above.
    */
   function _userFillCell(index: number, value: string) {
+    if (value !== '0' && value !== solvedArray[index]) {
+      addCoachMessage(pick(MISTAKE_POOL));
+    }
     if (mistakesMode) {
       if (value === solvedArray[index]) {
         _fillCell(index, value);
       }
-      else {
-        // TODO: Flash - Mistakes not allowed in Mistakes Mode
-      }
+      // wrong fill blocked silently in mistakes mode
     } else {
       _fillCell(index, value);
     }
-  }
-
-  /**
-   * On Click of 'New Game' link,
-   * create a new game.
-   */
-  function onClickNewGame() {
-    _createNewGame();
   }
 
   /**
@@ -239,6 +270,33 @@ const GameInner: React.FC<{}> = () => {
     setFastMode(!fastMode);
   }
 
+  async function sendMessage(text: string) {
+    const userMsg: ChatMessage = { role: 'user', content: text };
+    const next = [...chatMessages, userMsg];
+    setChatMessages(next);
+    setIsSending(true);
+    try {
+      const res = await fetch('/api/coach', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ messages: next, boardState: gameArray }),
+      });
+      const text = await res.text();
+      let reply = 'Something went wrong. Try again.';
+      try {
+        const data = JSON.parse(text);
+        if (data.message) reply = data.message;
+      } catch {
+        // non-JSON response, keep fallback message
+      }
+      setChatMessages(m => [...m, { role: 'coach', content: reply }]);
+    } catch {
+      setChatMessages(m => [...m, { role: 'coach', content: 'Network error. Try again.' }]);
+    } finally {
+      setIsSending(false);
+    }
+  }
+
   /**
    * Close the overlay on Click.
    */
@@ -248,35 +306,58 @@ const GameInner: React.FC<{}> = () => {
   }
 
   /**
-   * On load, create a New Game.
+   * On load, create a New Game and register with persistent header.
    */
   useEffect(() => {
     _createNewGame();
+    newGameCallbackRef.current = _createNewGame;
+    register(() => newGameCallbackRef.current());
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // DEV: press W to trigger win animation
+  // Auto-roast timer
   useEffect(() => {
-    function onKey(e: KeyboardEvent) {
-      if (e.key === 'w' || e.key === 'W') {
-        setCompletionTime(formatTime(42));
-        setWon(true);
-        solveTimerRef.current = setTimeout(() => setOverlay(true), 1800);
+    if (won) return;
+    const id = setInterval(() => {
+      const elapsed = moment().diff(timeGameStarted, 'seconds');
+      for (const { mins, tier, pool } of AUTO_THRESHOLDS) {
+        if (elapsed >= mins * 60 && !autoFiredRef.current.has(tier)) {
+          autoFiredRef.current.add(tier);
+          setCoachHint(pick(pool));
+        }
       }
-    }
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+    }, 15000);
+    return () => clearInterval(id);
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [won, timeGameStarted]);
+
 
   return (
     <>
       <div className={overlay?"container blur":"container"}>
-        <Header onClick={onClickNewGame}/>
         <div className="innercontainer">
-          <GameSection
-            onClick={(indexOfArray: number) => onClickCell(indexOfArray)}
-          />
+          <div className="game__col">
+            <GameSection
+              onClick={(indexOfArray: number) => onClickCell(indexOfArray)}
+            />
+            {!user && (
+              <a href="/register" className="coach__upsell">
+                <span className="coach__upsell-icon">✦</span>
+                <span className="coach__upsell-text">Solve any puzzle with AI Coach</span>
+                <span className="coach__upsell-cta">Sign up free →</span>
+              </a>
+            )}
+            {coachHint && !coachOpen && (
+              <button
+                className="coach__hint"
+                onClick={() => { setCoachOpen(true); setCoachHint(null); }}
+              >
+                <span className="coach__hint-fire">🔥</span>
+                <span className="coach__hint-text">{coachHint}</span>
+                <span className="coach__hint-cta">Ask coach →</span>
+              </button>
+            )}
+          </div>
           <StatusSection
             onClickNumber={(number: string) => onClickNumber(number)}
             onChange={(e: React.ChangeEvent<HTMLSelectElement>) => onChangeDifficulty(e)}
@@ -285,6 +366,12 @@ const GameInner: React.FC<{}> = () => {
             onClickHint={onClickHint}
             onClickMistakesMode={onClickMistakesMode}
             onClickFastMode={onClickFastMode}
+            coachOpen={coachOpen}
+            onCoachOpen={() => setCoachOpen(true)}
+            onCoachClose={() => setCoachOpen(false)}
+            chatMessages={chatMessages}
+            onSend={sendMessage}
+            isSending={isSending}
           />
         </div>
         <Footer />

@@ -24,6 +24,22 @@ export type Database = {
         };
         Update: never;
       };
+      daily_completions: {
+        Row: {
+          id: string;
+          user_id: string;
+          puzzle_date: string;
+          time_seconds: number;
+          completed_at: string;
+        };
+        Insert: {
+          user_id: string;
+          puzzle_date: string;
+          time_seconds: number;
+          completed_at?: string;
+        };
+        Update: never;
+      };
     };
   };
 };

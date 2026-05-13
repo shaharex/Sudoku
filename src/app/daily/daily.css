@@ -1,0 +1,572 @@
+/* ─── Daily Challenge Page ────────────────────────────────────────────── */
+
+.daily {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: var(--spacing-xl) var(--spacing-lg);
+}
+
+/* ─── Header logo ─────────────────────────────────────────────────────── */
+.daily__logo {
+  font-family: var(--font-bodoni-stack);
+  font-size: 22px;
+  font-style: italic;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+.daily__header-icons {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+}
+
+.daily__icon-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: var(--color-secondary);
+  border-radius: 6px;
+  transition: color 0.2s;
+}
+
+.daily__icon-btn:hover {
+  color: var(--color-primary);
+}
+
+/* ─── Hero ────────────────────────────────────────────────────────────── */
+.daily__hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding: var(--spacing-xl) 0 var(--spacing-lg);
+  gap: var(--spacing-lg);
+}
+
+.daily__hero-left {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.daily__title {
+  font-family: var(--font-bodoni-stack);
+  font-size: clamp(38px, 6vw, 72px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 0.95;
+  color: var(--color-primary);
+}
+
+.daily__date {
+  font-family: var(--font-bodoni-stack);
+  font-size: 18px;
+  font-style: italic;
+  font-weight: 400;
+  color: var(--color-secondary);
+  margin-top: 4px;
+}
+
+.daily__tagline {
+  font-family: var(--font-ui-stack);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-on-surface-variant);
+  text-align: right;
+  align-self: flex-end;
+  white-space: nowrap;
+}
+
+.daily__hr {
+  border: none;
+  border-top: 1px solid var(--color-outline-variant);
+  margin: 0 0 var(--spacing-xl);
+}
+
+/* ─── Two-column layout ───────────────────────────────────────────────── */
+.daily__content {
+  display: flex;
+  gap: 40px;
+  align-items: flex-start;
+}
+
+/* ─── Puzzle column ───────────────────────────────────────────────────── */
+.daily__puzzle-col {
+  flex: 1 1 60%;
+  min-width: 0;
+}
+
+.daily__puzzle-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2px;
+}
+
+.daily__puzzle-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.daily__puzzle-num {
+  font-family: var(--font-ui-stack);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--color-primary);
+}
+
+.daily__badge {
+  background: #c1694f;
+  color: #fff;
+  font-family: var(--font-ui-stack);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 3px 10px;
+  border-radius: 9999px;
+  text-transform: uppercase;
+}
+
+.daily__puzzle-timer {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-secondary);
+}
+
+.daily__timer-text {
+  font-family: var(--font-bodoni-stack);
+  font-size: 18px;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-primary);
+  letter-spacing: 0.02em;
+}
+
+/* ─── Already completed banner ────────────────────────────────────────── */
+.daily__already-done {
+  font-family: var(--font-ui-stack);
+  font-size: 12px;
+  font-weight: 600;
+  color: #c1694f;
+  letter-spacing: 0.04em;
+  margin-bottom: 2px;
+}
+
+/* ─── Horizontal numbers ──────────────────────────────────────────────── */
+.daily__numbers {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin: 10px 0 6px;
+}
+
+.daily__num {
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--color-outline-variant);
+  border-radius: 50%;
+  background: transparent;
+  font-family: var(--font-ui-stack);
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--color-primary);
+  cursor: pointer;
+  transition: border-color 0.12s, color 0.12s, background 0.12s;
+  flex-shrink: 0;
+}
+
+.daily__num:hover {
+  border-color: #c1694f;
+  color: #c1694f;
+}
+
+.daily__num--sel {
+  background: #c1694f;
+  border-color: #c1694f;
+  color: #fff;
+}
+
+/* ─── Action buttons ──────────────────────────────────────────────────── */
+.daily__actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.daily__action-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 22px;
+  border: 1px solid var(--color-outline-variant);
+  border-radius: 9999px;
+  background: transparent;
+  font-family: var(--font-ui-stack);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-secondary);
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s;
+}
+
+.daily__action-btn:hover:not(:disabled) {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.daily__action-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* ─── Leaderboard column ──────────────────────────────────────────────── */
+.daily__lb-col {
+  flex: 0 0 300px;
+  min-width: 0;
+  padding-top: 6px;
+}
+
+.daily__lb-title {
+  font-family: var(--font-bodoni-stack);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+  margin-bottom: 2px;
+}
+
+.daily__lb-subtitle {
+  font-family: var(--font-ui-stack);
+  font-size: 12px;
+  color: var(--color-on-surface-variant);
+  margin-bottom: var(--spacing-lg);
+}
+
+.daily__lb-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.daily__lb-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 10px;
+  border-bottom: 1px solid color-mix(in srgb, var(--color-outline-variant) 40%, transparent);
+}
+
+.daily__lb-row--me {
+  background: #c1694f;
+  border-radius: 8px;
+  border-bottom: none;
+  margin: 2px 0;
+}
+
+.daily__lb-rank {
+  font-family: var(--font-bodoni-stack);
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--color-primary);
+  width: 26px;
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.daily__lb-row--me .daily__lb-rank {
+  color: #fff;
+}
+
+.daily__lb-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-ui-stack);
+  font-size: 10px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.daily__lb-row--me .daily__lb-avatar {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.daily__lb-name {
+  flex: 1;
+  font-family: var(--font-ui-stack);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-on-surface);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.daily__lb-row--me .daily__lb-name {
+  color: #fff;
+}
+
+.daily__lb-time {
+  font-family: var(--font-bodoni-stack);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-primary);
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.daily__lb-row--me .daily__lb-time {
+  color: #fff;
+}
+
+.daily__lb-empty {
+  font-family: var(--font-ui-stack);
+  font-size: 13px;
+  color: var(--color-on-surface-variant);
+  padding: 16px 0;
+  font-style: italic;
+}
+
+/* ─── Personal record ─────────────────────────────────────────────────── */
+.daily__pr {
+  margin-top: var(--spacing-xl);
+  padding-top: var(--spacing-md);
+  border-top: 1px solid color-mix(in srgb, var(--color-outline-variant) 40%, transparent);
+}
+
+.daily__pr-label {
+  font-family: var(--font-ui-stack);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-on-surface-variant);
+  margin-bottom: 4px;
+}
+
+.daily__pr-time {
+  font-family: var(--font-bodoni-stack);
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--color-primary);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+/* ─── Completion modal ────────────────────────────────────────────────── */
+.daily__overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.daily__modal {
+  background: var(--color-surface);
+  border-radius: 20px;
+  padding: 48px 56px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  max-width: 360px;
+  width: 90%;
+  cursor: default;
+}
+
+.daily__modal-title {
+  font-family: var(--font-bodoni-stack);
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--color-primary);
+  margin-bottom: 10px;
+}
+
+.daily__modal-time {
+  font-family: var(--font-bodoni-stack);
+  font-size: 52px;
+  font-weight: 400;
+  color: var(--color-primary);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+.daily__modal-time-label {
+  font-family: var(--font-ui-stack);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-on-surface-variant);
+  margin-bottom: 10px;
+}
+
+.daily__modal-rank {
+  font-family: var(--font-ui-stack);
+  font-size: 15px;
+  font-weight: 600;
+  color: #c1694f;
+  margin-bottom: 6px;
+}
+
+.daily__modal-btn {
+  font-family: var(--font-ui-stack);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  padding: 12px 32px;
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  border: none;
+  border-radius: 9999px;
+  cursor: pointer;
+  margin-top: 8px;
+  transition: opacity 0.2s;
+}
+
+.daily__modal-btn:hover {
+  opacity: 0.85;
+}
+
+/* ─── Responsive ──────────────────────────────────────────────────────── */
+@media (max-width: 860px) {
+  .daily__lb-col {
+    flex: 0 0 260px;
+  }
+
+  .daily__content {
+    gap: 28px;
+  }
+}
+
+@media (max-width: 700px) {
+  .daily__content {
+    flex-direction: column;
+  }
+
+  .daily__lb-col {
+    flex: none;
+    width: 100%;
+  }
+
+  .daily__tagline {
+    display: none;
+  }
+
+  .daily__hero {
+    padding-top: var(--spacing-lg);
+  }
+}
+
+@media (max-width: 480px) {
+  .daily__title {
+    font-size: 36px;
+  }
+
+  .daily__num {
+    width: 30px;
+    height: 30px;
+    font-size: 14px;
+  }
+
+  .daily__numbers {
+    gap: 4px;
+  }
+
+  .daily__modal {
+    padding: 36px 28px;
+  }
+}
+
+/* ─── Login gate ──────────────────────────────────────────────────────── */
+.daily__gate {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 80px 24px;
+}
+
+.daily__gate-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 380px;
+  gap: 12px;
+}
+
+.daily__gate-eyebrow {
+  font: 600 11px/1 var(--font-ui-stack);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--secondary-accent);
+}
+
+.daily__gate-title {
+  font-family: var(--font-bodoni-stack);
+  font-size: 38px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--color-primary);
+  margin: 4px 0 8px;
+}
+
+.daily__gate-sub {
+  font: 400 14px/1.55 var(--font-ui-stack);
+  color: var(--color-on-surface-variant);
+  margin-bottom: 8px;
+}
+
+.daily__gate-btn {
+  display: inline-block;
+  background: var(--on-surface);
+  color: var(--bg);
+  border-radius: 9999px;
+  padding: 12px 36px;
+  font: 600 13px/1 var(--font-ui-stack);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: opacity 0.15s;
+  width: 100%;
+  text-align: center;
+}
+.daily__gate-btn:hover { opacity: 0.8; }
+
+.daily__gate-link {
+  font: 400 13px/1 var(--font-ui-stack);
+  color: var(--color-on-surface-variant);
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 1px;
+}
+.daily__gate-link:hover { color: var(--color-primary); }

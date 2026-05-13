@@ -209,6 +209,38 @@ function _generateUniqueSudoku(solvedArray: string[], difficulty: string, e?: Re
   return tempInitArray;
 }
 
+function _mulberry32(seed: number): () => number {
+  return () => {
+    seed |= 0;
+    seed = (seed + 0x6D2B79F5) | 0;
+    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function _seedFromDate(dateStr: string): number {
+  let hash = 5381;
+  for (let i = 0; i < dateStr.length; i++) {
+    hash = ((hash << 5) + hash) ^ dateStr.charCodeAt(i);
+    hash |= 0;
+  }
+  return Math.abs(hash);
+}
+
+export function getDailySudoku(dateStr: string): [string[], string[]] {
+  const rng = _mulberry32(_seedFromDate(dateStr));
+  const orig = Math.random;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  (Math as any).random = rng;
+  try {
+    return getUniqueSudoku('Hard') as [string[], string[]];
+  } finally {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    (Math as any).random = orig;
+  }
+}
+
 export const getUniqueSudoku = (difficulty: string, e?: React.ChangeEvent<HTMLSelectElement>) => {
   let temporaryInitArray = nullArray.slice();
   let temporarySolvedArray = nullArray.slice();

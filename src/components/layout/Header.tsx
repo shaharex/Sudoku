@@ -45,6 +45,13 @@ export const Header = (props: HeaderProps) => {
         Su<span className="header__group-one">do</span><span className="header__group-two">ku</span>
       </h1>
       <div className="header__controls">
+        <Link
+          href="/daily"
+          className="header__daily-link"
+          aria-label="Daily challenge"
+        >
+          Daily
+        </Link>
         <button
           className="header__theme-toggle"
           onClick={toggleTheme}
