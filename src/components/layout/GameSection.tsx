@@ -9,13 +9,13 @@ type GameSectionProps = {
 // Linear cell indices (row * 9 + col) that form the "S" shape
 const S_CELLS = new Set([
   2, 3, 4, 5, 6,         // Row 0: cols 2-6
-  10, 11,                // Row 1: cols 1-2
-  19, 20,                // Row 2: cols 1-2
-  29, 30, 31, 32, 33,   // Row 3: cols 2-6
-  41, 42,                // Row 4: cols 5-6
-  50, 51,                // Row 5: cols 5-6
-  56, 57, 58, 59, 60,   // Row 6: cols 2-6
-  64, 65,                // Row 7: cols 1-2
+  11,                    // Row 1: col 2
+  20,                    // Row 2: col 2
+  29,                    // Row 3: col 2
+  38, 39, 40, 41, 42,   // Row 4: cols 2-6
+  51,                    // Row 5: col 6
+  60,                    // Row 6: col 6
+  69,                    // Row 7: col 6
   74, 75, 76, 77, 78,   // Row 8: cols 2-6
 ]);
 

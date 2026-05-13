@@ -241,6 +241,20 @@ const GameInner: React.FC<{}> = () => {
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // DEV: press W to trigger win animation
+  useEffect(() => {
+    function onKey(e: KeyboardEvent) {
+      if (e.key === 'w' || e.key === 'W') {
+        setCompletionTime(formatTime(42));
+        setWon(true);
+        solveTimerRef.current = setTimeout(() => setOverlay(true), 1800);
+      }
+    }
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   return (
     <>
       <div className={overlay?"container blur":"container"}>
