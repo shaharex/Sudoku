@@ -18,85 +18,56 @@ export default function SettingsPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-surface flex items-center justify-center">
-        <div className="w-8 h-8 border-2 border-primary border-t-transparent rounded-full animate-spin" />
+      <div className="app__loading app__loading--surface">
+        <div className="app__spinner" />
       </div>
     );
   }
 
   return (
-    <div className="bg-surface text-on-surface min-h-screen flex flex-col font-body-md">
-      <header className="bg-surface border-b border-outline-variant/50 sticky top-0 z-50">
-        <div className="flex justify-between items-center px-lg md:px-xxl py-md max-w-full">
-          <Link
-            href="/"
-            className="font-display-xl text-primary tracking-tight italic"
-            style={{ fontSize: '28px', textDecoration: 'none' }}
-          >
-            Sudoku
-          </Link>
-          <nav className="hidden md:flex items-center gap-lg">
-            <Link href="/" className="text-secondary hover:text-primary transition-colors font-label-md text-label-md">Solve</Link>
-            <Link href="/profile" className="text-secondary hover:text-primary transition-colors font-label-md text-label-md">Profile</Link>
-            <span className="text-primary border-b border-primary pb-px font-label-md text-label-md">Settings</span>
-          </nav>
-        </div>
-      </header>
-
-      <main className="flex-grow w-full max-w-screen-md mx-auto px-lg py-xl md:py-xxl">
-        <section className="mb-xl text-center">
-          <h1 className="font-headline-lg text-headline-lg mb-sm">Settings</h1>
-          <p className="text-on-surface-variant font-body-md max-w-sm mx-auto">
+    <div className="app app--surface">
+      <main className="settings">
+        <section className="settings__intro">
+          <h1 className="settings__title">Settings</h1>
+          <p className="settings__subtitle">
             Configure your mindful practice and curate your mental pause experience.
           </p>
         </section>
 
-        <div className="space-y-xl">
+        <div className="settings__sections">
           {/* Account */}
           <section>
-            <h2 className="font-label-md text-label-md uppercase tracking-[0.2em] mb-md border-b border-outline-variant/30 pb-sm" style={{ fontSize: '12px' }}>
-              Account
-            </h2>
-            <div>
-              <div className="flex items-center justify-between py-md">
-                <span className="font-label-md text-label-md">Email Address</span>
-                <span className="text-secondary font-body-md" style={{ fontSize: '14px' }}>{user?.email ?? '—'}</span>
-              </div>
-              <div className="flex items-center justify-between py-md border-t border-outline-variant/10">
-                <Link href="/profile" className="font-label-md text-label-md hover:opacity-70 transition-opacity" style={{ textDecoration: 'none' }}>
-                  View Profile
-                </Link>
-                <svg className="w-4 h-4 text-outline" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                </svg>
-              </div>
+            <h2 className="settings__section-title">Account</h2>
+            <div className="settings__row">
+              <span className="settings__label">Email Address</span>
+              <span className="settings__value">{user?.email ?? '—'}</span>
+            </div>
+            <div className="settings__row">
+              <Link href="/profile" className="settings__row-link">View Profile</Link>
+              <svg className="settings__chevron" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+              </svg>
             </div>
           </section>
 
           {/* Appearance */}
           <section>
-            <h2 className="font-label-md text-label-md uppercase tracking-[0.2em] mb-md border-b border-outline-variant/30 pb-sm" style={{ fontSize: '12px' }}>
-              Appearance
-            </h2>
-            <div className="flex items-center justify-between py-md">
-              <div>
-                <span className="font-label-md text-label-md block">Interface Theme</span>
-                <span className="text-secondary font-label-sm text-label-sm">Select your visual atmosphere</span>
+            <h2 className="settings__section-title">Appearance</h2>
+            <div className="settings__row">
+              <div className="settings__row-info">
+                <span className="settings__label">Interface Theme</span>
+                <span className="settings__sublabel">Select your visual atmosphere</span>
               </div>
-              <div className="flex bg-surface-container-low p-1 rounded-full gap-1">
+              <div className="settings__theme-toggle">
                 <button
                   onClick={() => { if (theme !== 'light') toggleTheme(); }}
-                  className={`px-md py-xs rounded-full font-label-sm text-label-sm transition-colors ${
-                    theme === 'light' ? 'bg-white text-primary shadow-sm' : 'text-secondary hover:text-primary'
-                  }`}
+                  className={`settings__theme-option${theme === 'light' ? ' settings__theme-option--active' : ''}`}
                 >
                   Light
                 </button>
                 <button
                   onClick={() => { if (theme !== 'dark') toggleTheme(); }}
-                  className={`px-md py-xs rounded-full font-label-sm text-label-sm transition-colors ${
-                    theme === 'dark' ? 'bg-white text-primary shadow-sm' : 'text-secondary hover:text-primary'
-                  }`}
+                  className={`settings__theme-option${theme === 'dark' ? ' settings__theme-option--active' : ''}`}
                 >
                   Dark
                 </button>
@@ -106,66 +77,55 @@ export default function SettingsPage() {
 
           {/* Notifications */}
           <section>
-            <h2 className="font-label-md text-label-md uppercase tracking-[0.2em] mb-md border-b border-outline-variant/30 pb-sm" style={{ fontSize: '12px' }}>
-              Notifications
-            </h2>
-            <div>
-              <div className="flex items-center justify-between py-md">
-                <div>
-                  <span className="font-label-md text-label-md block">Daily Puzzle Alert</span>
-                  <span className="text-secondary font-label-sm text-label-sm">Morning ritual reminders</span>
-                </div>
-                <label className="relative inline-flex items-center cursor-pointer">
-                  <input defaultChecked className="sr-only peer" type="checkbox" />
-                  <div className="w-11 h-6 bg-secondary-container rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary" />
-                </label>
+            <h2 className="settings__section-title">Notifications</h2>
+            <div className="settings__row">
+              <div className="settings__row-info">
+                <span className="settings__label">Daily Puzzle Alert</span>
+                <span className="settings__sublabel">Morning ritual reminders</span>
               </div>
-              <div className="flex items-center justify-between py-md border-t border-outline-variant/10">
-                <div>
-                  <span className="font-label-md text-label-md block">Newsletter</span>
-                  <span className="text-secondary font-label-sm text-label-sm">Weekly editorial insights</span>
-                </div>
-                <label className="relative inline-flex items-center cursor-pointer">
-                  <input className="sr-only peer" type="checkbox" />
-                  <div className="w-11 h-6 bg-secondary-container rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary" />
-                </label>
+              <label className="toggle">
+                <input defaultChecked className="toggle__input" type="checkbox" />
+                <span className="toggle__slider" />
+              </label>
+            </div>
+            <div className="settings__row">
+              <div className="settings__row-info">
+                <span className="settings__label">Newsletter</span>
+                <span className="settings__sublabel">Weekly editorial insights</span>
               </div>
+              <label className="toggle">
+                <input className="toggle__input" type="checkbox" />
+                <span className="toggle__slider" />
+              </label>
             </div>
           </section>
 
           {/* Session */}
           <section>
-            <h2 className="font-label-md text-label-md uppercase tracking-[0.2em] mb-md border-b border-outline-variant/30 pb-sm" style={{ fontSize: '12px' }}>
-              Session
-            </h2>
-            <div className="py-md">
-              <button
-                onClick={handleSignOut}
-                className="font-label-md text-label-md text-error hover:opacity-70 transition-opacity"
-              >
-                Sign Out
-              </button>
-            </div>
+            <h2 className="settings__section-title">Session</h2>
+            <button onClick={handleSignOut} className="settings__sign-out">
+              Sign Out
+            </button>
           </section>
         </div>
 
-        <div className="mt-xxl pt-xl border-t border-outline-variant/20">
-          <p className="font-headline-md italic text-center text-on-surface-variant">
+        <div className="settings__quote">
+          <p className="settings__quote-text">
             &ldquo;Complexity is a choice, simplicity is an achievement.&rdquo;
           </p>
-          <p className="font-label-sm text-label-sm text-secondary text-center mt-sm">— The Editorial Philosophy</p>
+          <p className="settings__quote-attr">— The Editorial Philosophy</p>
         </div>
       </main>
 
-      <footer className="bg-surface border-t border-outline-variant/30">
-        <div className="flex flex-col md:flex-row justify-between items-center px-lg py-xl gap-md max-w-screen-md mx-auto">
-          <div className="font-headline-md text-headline-md text-primary">Sudoku</div>
-          <div className="flex gap-lg">
-            <Link href="#" className="font-label-sm text-label-sm text-secondary hover:text-primary underline underline-offset-4">Privacy</Link>
-            <Link href="#" className="font-label-sm text-label-sm text-secondary hover:text-primary underline underline-offset-4">Terms</Link>
-            <Link href="#" className="font-label-sm text-label-sm text-secondary hover:text-primary underline underline-offset-4">Support</Link>
+      <footer className="app__footer">
+        <div className="app__footer-inner">
+          <div className="app__footer-brand">Sudoku</div>
+          <div className="app__footer-nav">
+            <Link href="#" className="app__footer-link">Privacy</Link>
+            <Link href="#" className="app__footer-link">Terms</Link>
+            <Link href="#" className="app__footer-link">Support</Link>
           </div>
-          <p className="font-label-sm text-label-sm text-on-surface-variant">© 2024 Sudoku Editorial.</p>
+          <p className="app__copy">© 2026 Sudoku Editorial.</p>
         </div>
       </footer>
     </div>

@@ -142,6 +142,26 @@ html.dark body::before {
   color: var(--on-surface);
 }
 
+.header__daily-link {
+  font-family: var(--font-ui, 'Hanken Grotesk', sans-serif);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--on-surface-variant);
+  text-decoration: none;
+  padding: 6px 13px;
+  border-radius: 20px;
+  border: 1px solid var(--outline-variant);
+  line-height: 1;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.header__daily-link:hover {
+  color: var(--secondary-accent);
+  border-color: var(--secondary-accent);
+}
+
 .header__new-game {
   font-family: var(--font-ui, 'Hanken Grotesk', sans-serif);
   font-size: 13px;
@@ -172,7 +192,6 @@ html.dark body::before {
 
 /* ─── Game section ───────────────────────────────────────────────────── */
 .game {
-  flex: 1 1 60%;
   min-width: 0;
 }
 
@@ -255,34 +274,54 @@ html.dark body::before {
 
 .status__difficulty {
   display: flex;
-  align-items: center;
-  gap: 8px;
+  flex-direction: column;
+  gap: 6px;
 }
 
 .status__difficulty-text {
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 600;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--on-surface-variant);
 }
 
-.status__difficulty-select {
+/* ─── Difficulty segmented control ──────────────────────────────────── */
+.difficulty-seg {
+  display: flex;
   border: 1px solid var(--outline-variant);
-  border-radius: 6px;
-  padding: 5px 28px 5px 10px;
-  font-size: 13px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--surface-lowest);
+}
+
+.difficulty-seg__option {
+  flex: 1;
+  font-family: var(--font-ui, 'Hanken Grotesk', sans-serif);
+  font-size: 12px;
   font-weight: 600;
-  color: var(--on-surface);
-  background-color: var(--surface-lowest);
-  -moz-appearance: none;
-  -webkit-appearance: none;
-  appearance: none;
-  background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23747878%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E');
-  background-repeat: no-repeat;
-  background-position: right 0.6em top 50%;
-  background-size: 0.55em auto;
+  letter-spacing: 0.04em;
+  padding: 7px 0;
+  border: none;
+  background: transparent;
+  color: var(--on-surface-variant);
   cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+  line-height: 1;
+}
+
+.difficulty-seg__option:not(:last-child) {
+  border-right: 1px solid var(--outline-variant);
+}
+
+.difficulty-seg__option:hover:not(.difficulty-seg__option--active) {
+  color: var(--on-surface);
+  background: var(--surface-low);
+}
+
+.difficulty-seg__option--active {
+  background: var(--on-surface);
+  color: var(--surface-lowest);
 }
 
 .status__time {
@@ -647,6 +686,7 @@ input:checked + .status__action-fast-mode-slider:before {
     margin: 0 auto;
   }
 
+  .game__col,
   .game,
   .status {
     flex: 1 1 100%;
@@ -671,13 +711,14 @@ input:checked + .status__action-fast-mode-slider:before {
   }
 
   .status__difficulty {
-    width: 65%;
+    flex: 1;
+    min-width: 0;
   }
 
   .status__time {
     font-size: 28px;
     padding: 10px 14px;
-    width: 33%;
+    flex: 0 0 auto;
     text-align: right;
     background: transparent;
   }
@@ -759,4 +800,323 @@ input:checked + .status__action-fast-mode-slider:before {
     padding-left: 0;
   }
 
+}
+
+/* ─── Game column wrapper ────────────────────────────────────────────── */
+.game__col {
+  flex: 1 1 60%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* ─── AI Coach ────────────────────────────────────────────────────────── */
+.coach__hint {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--surface);
+  border: 1px solid var(--outline-variant);
+  border-radius: 10px;
+  padding: 10px 14px;
+  cursor: pointer;
+  text-align: left;
+  width: 100%;
+  transition: background 0.15s, border-color 0.15s;
+  animation: coach-fade-in 0.25s ease;
+}
+.coach__hint:hover {
+  background: var(--surface-high);
+  border-color: var(--secondary-accent);
+}
+.coach__hint-fire {
+  font-size: 14px;
+  flex-shrink: 0;
+}
+.coach__hint-text {
+  flex: 1;
+  font: 400 12.5px/1.4 var(--font-ui);
+  color: var(--on-surface);
+}
+.coach__hint-cta {
+  font: 600 11px/1 var(--font-ui);
+  color: var(--secondary-accent);
+  letter-spacing: 0.04em;
+  flex-shrink: 0;
+}
+
+.status--chat {
+  flex: 1 1 36%;
+  min-height: 0;
+}
+
+.status__coach-btn {
+  grid-column: span 3;
+  background: var(--surface-low);
+  border: 1px solid var(--secondary-accent);
+  color: var(--secondary-accent);
+  border-radius: 8px;
+  padding: 10px 0;
+  font: 600 11px/1 var(--font-ui);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.15s;
+  margin-top: 2px;
+}
+.status__coach-btn:hover { background: var(--cell-highlight); }
+
+.coach {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  animation: coach-fade-in 0.18s ease;
+}
+@keyframes coach-fade-in { from { opacity: 0; } to { opacity: 1; } }
+
+.coach__header {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 4px;
+}
+.coach__close {
+  background: none;
+  border: none;
+  color: var(--on-surface-variant);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+.coach__close:hover { color: var(--on-surface); background: var(--surface-high); }
+
+.coach__divider {
+  border: none;
+  border-top: 1px solid var(--outline-variant);
+  margin: 0 0 10px;
+}
+
+.coach__messages {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 4px 2px;
+  min-height: 0;
+  max-height: calc(100vh - 340px);
+}
+
+.coach__message-row {
+  display: flex;
+}
+.coach__message-row--coach { justify-content: flex-start; }
+.coach__message-row--user  { justify-content: flex-end; }
+
+.coach__bubble {
+  max-width: 85%;
+  padding: 8px 12px;
+  border-radius: 14px;
+  font: 400 12.5px/1.45 var(--font-ui);
+  word-break: break-word;
+}
+.coach__bubble--coach {
+  background: var(--surface-high);
+  color: var(--on-surface);
+  border-bottom-left-radius: 4px;
+}
+.coach__bubble--user {
+  background: var(--on-surface);
+  color: var(--surface-lowest);
+  border-bottom-right-radius: 4px;
+}
+
+.coach__sparkle {
+  color: var(--secondary-accent);
+}
+
+.coach__bubble--typing {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 12px 14px;
+}
+.coach__dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  background: var(--on-surface-variant);
+  border-radius: 50%;
+  animation: coach-dot-bounce 1.2s infinite ease-in-out;
+}
+.coach__dot:nth-child(2) { animation-delay: 0.2s; }
+.coach__dot:nth-child(3) { animation-delay: 0.4s; }
+@keyframes coach-dot-bounce {
+  0%, 80%, 100% { transform: translateY(0); opacity: 0.4; }
+  40%           { transform: translateY(-5px); opacity: 1; }
+}
+
+.coach__input-bar {
+  display: flex;
+  gap: 6px;
+  margin-top: 10px;
+  flex-shrink: 0;
+}
+.coach__input {
+  flex: 1;
+  background: var(--surface-low);
+  border: 1px solid var(--outline-variant);
+  border-radius: 20px;
+  padding: 8px 14px;
+  font: 400 12px/1 var(--font-ui);
+  color: var(--on-surface);
+  outline: none;
+}
+.coach__input:focus { border-color: var(--secondary-accent); }
+.coach__input::placeholder { color: var(--on-surface-variant); }
+.coach__input:disabled { opacity: 0.6; }
+
+.coach__send {
+  background: var(--secondary-accent);
+  color: var(--surface-lowest);
+  border: none;
+  border-radius: 50%;
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  font-size: 16px;
+  transition: opacity 0.15s;
+}
+.coach__send:disabled { opacity: 0.35; cursor: default; }
+.coach__send:not(:disabled):hover { opacity: 0.8; }
+
+/* ─── Persistent Header ───────────────────────────────────────────────── */
+.pheader {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--bg);
+  border-bottom: 1px solid var(--outline-variant);
+}
+
+.pheader__inner {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 24px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.pheader__brand {
+  font-family: var(--font-display, 'Libre Caslon Text', serif);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--on-surface);
+  text-decoration: none;
+  letter-spacing: -0.01em;
+}
+
+.pheader__do {
+  color: var(--secondary-accent);
+}
+
+.pheader__ku {
+  color: var(--on-surface-variant);
+}
+
+.pheader__controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pheader__daily-link {
+  font: 600 11px/1 var(--font-ui, 'Hanken Grotesk', sans-serif);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--on-surface);
+  text-decoration: none;
+  border: 1px solid var(--outline-variant);
+  border-radius: 9999px;
+  padding: 5px 12px;
+  transition: border-color 0.15s, color 0.15s;
+}
+.pheader__daily-link:hover {
+  border-color: var(--secondary-accent);
+  color: var(--secondary-accent);
+}
+
+.pheader__icon-btn {
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: 1px solid var(--outline-variant);
+  border-radius: 50%;
+  color: var(--on-surface);
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+  font-family: var(--font-ui, 'Hanken Grotesk', sans-serif);
+}
+.pheader__icon-btn:hover {
+  border-color: var(--secondary-accent);
+  background: var(--cell-highlight);
+}
+
+.pheader__new-game {
+  background: var(--on-surface);
+  color: var(--bg);
+  border: none;
+  border-radius: 9999px;
+  padding: 7px 16px;
+  font: 600 11px/1 var(--font-ui, 'Hanken Grotesk', sans-serif);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+.pheader__new-game:hover { opacity: 0.8; }
+
+/* ─── AI Coach upsell (logged-out, below grid) ────────────────────────── */
+.coach__upsell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--surface);
+  border: 1px solid var(--secondary-accent);
+  border-radius: 10px;
+  padding: 10px 14px;
+  text-decoration: none;
+  width: 100%;
+  transition: background 0.15s;
+  animation: coach-fade-in 0.25s ease;
+}
+.coach__upsell:hover { background: var(--cell-highlight); }
+.coach__upsell-icon {
+  color: var(--secondary-accent);
+  font-size: 13px;
+  flex-shrink: 0;
+}
+.coach__upsell-text {
+  flex: 1;
+  font: 500 12.5px/1.4 var(--font-ui);
+  color: var(--on-surface);
+}
+.coach__upsell-cta {
+  font: 600 11px/1 var(--font-ui);
+  color: var(--secondary-accent);
+  letter-spacing: 0.04em;
+  flex-shrink: 0;
 }

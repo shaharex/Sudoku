@@ -6,20 +6,29 @@ type DifficultyProps = {
   onChange: (e: React.ChangeEvent<HTMLSelectElement>) => void
 };
 
-/**
- * React component for the Difficulty Selector.
- */
+const DIFFICULTIES = ['Easy', 'Medium', 'Hard'] as const;
+
 export const Difficulty = (props: DifficultyProps) => {
-  let { difficulty } = useSudokuContext();
+  const { difficulty } = useSudokuContext();
+
+  function handleClick(value: string) {
+    props.onChange({ target: { value } } as React.ChangeEvent<HTMLSelectElement>);
+  }
 
   return (
     <div className="status__difficulty">
-      <span className="status__difficulty-text">Difficulty:&nbsp;&nbsp;</span>
-      <select name="status__difficulty-select" className="status__difficulty-select" defaultValue={difficulty} onChange={props.onChange}>
-        <option value="Easy">Easy</option>
-        <option value="Medium">Medium</option>
-        <option value="Hard">Hard</option>
-      </select>
+      <span className="status__difficulty-text">Difficulty</span>
+      <div className="difficulty-seg">
+        {DIFFICULTIES.map((d) => (
+          <button
+            key={d}
+            className={`difficulty-seg__option${difficulty === d ? ' difficulty-seg__option--active' : ''}`}
+            onClick={() => handleClick(d)}
+          >
+            {d}
+          </button>
+        ))}
+      </div>
     </div>
-  )
-}
+  );
+};

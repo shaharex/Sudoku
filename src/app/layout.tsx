@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono, Libre_Caslon_Text, Hanken_Grotesk, Bodoni_Moda } from "next/font/google";
 import { ThemeProvider } from "@/context/ThemeContext";
 import { AuthProvider } from "@/context/AuthContext";
+import { NewGameProvider } from "@/context/NewGameContext";
+import { PersistentHeader } from "@/components/PersistentHeader";
 import "./globals.css";
 import "./game.css";
 
@@ -48,11 +50,16 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} ${libreCaslon.variable} ${hankenGrotesk.variable} ${bodoniModa.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${libreCaslon.variable} ${hankenGrotesk.variable} ${bodoniModa.variable}`}
     >
-      <body className="min-h-full flex flex-col">
+      <body>
         <ThemeProvider>
-          <AuthProvider>{children}</AuthProvider>
+          <AuthProvider>
+            <NewGameProvider>
+              <PersistentHeader />
+              {children}
+            </NewGameProvider>
+          </AuthProvider>
         </ThemeProvider>
       </body>
     </html>
