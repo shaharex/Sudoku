@@ -18,7 +18,8 @@
       "Bash(Select-Object -ExpandProperty Name)",
       "Bash(Test-Path \"c:\\\\Users\\\\User\\\\web\\\\sudoku\\\\middleware.ts\" -PathType Leaf)",
       "Bash(Test-Path \"c:\\\\Users\\\\User\\\\web\\\\sudoku\\\\middleware.js\" -PathType Leaf)",
-      "Bash(Get-ChildItem \"c:\\\\Users\\\\User\\\\web\\\\sudoku\\\\src\\\\components\\\\layout\\\\\" -Force)"
+      "Bash(Get-ChildItem \"c:\\\\Users\\\\User\\\\web\\\\sudoku\\\\src\\\\components\\\\layout\\\\\" -Force)",
+      "Bash(Test-Path \"c:\\\\Users\\\\User\\\\web\\\\sudoku\\\\README.md\")"
     ]
   },
   "enableAllProjectMcpServers": true,
